@@ -1,0 +1,26 @@
+.env
+**/.env
+.env.*
+**/.env.*
+!.env.example
+!**/.env.example
+node_modules/
+**/node_modules/
+*.zip
+.cursor/mcp.json
+.vscode/mcp.json
+
+# Local Python environments and generated caches
+.venv/
+venv/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local authoring material and interview notes; not assignment deliverables
+/assignment.txt
+/INTERIM_INTERVIEW_PREP.txt
+/skills/
