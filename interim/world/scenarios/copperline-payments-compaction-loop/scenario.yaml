@@ -1,0 +1,394 @@
+id: copperline-payments-compaction-loop
+version: 1.0.0
+world:
+  id: software/tigremsahilu-copperline-routed-harness
+  version: 1.2.0
+title: The payment patch keeps starting over
+clock_origin: '2026-12-08T09:00:00Z'
+brief:
+  template: stakeholder-report
+  template_version: 1.0.0
+  fields:
+    on_call_for: Copperline's Pi coding-agent platform and routing extension
+    now: '15:10'
+    team: Payments Engineering
+    channel: agent-platform
+    reporter: noah
+    when: '15:10'
+    saw: The agent has rewritten the same payment validation patch three times; the
+      latest run is failing the same tests.
+    impact: A guarded payment change is blocked, and reviewers cannot tell whether
+      the code or the agent's working context has changed.
+    ask: Investigate the sequence of compaction, model selection and patch retries,
+      diagnose the routing behavior causing the loop, and recommend a safe recovery
+      and verification.
+duration_virtual_ms: 25200000
+seed_policy:
+  fixed: 8713
+ai_modes:
+- none
+- mcp_agent
+split: dev
+licence: proprietary
+beats:
+- id: b-pool
+  at:
+    t_virtual_ms: 0
+  effect:
+    type: pooler.configure
+    params:
+      component_id: router-control
+      mode: transaction
+      server_pool: 10
+      max_clients: 220
+- id: b-traffic
+  at:
+    t_virtual_ms: 0
+  effect:
+    type: service.traffic
+    params:
+      component_id: router-control
+      per_min: 220
+      via_id: router-control
+- id: b-page
+  at:
+    t_virtual_ms: 22200000
+  effect:
+    type: solver.page
+    params: {}
+personas:
+- id: noah
+  role: payments-engineer
+  display_name: Noah · Payments
+  tone: Careful and frustrated; distinguishes what he saw from what he suspects.
+  knowledge_scope:
+  - f-101
+  - f-102
+  facts:
+  - id: f-101
+    text: The same three authorization tests failed after each of three patch attempts;
+      the diff is small and the review is blocked.
+  - id: f-102
+    text: The session compacted shortly before the first repeated patch. I do not
+      know what Pi retains when the selected provider changes.
+    requires_evidence_ids:
+    - ev-agent-trace
+  disclosure:
+  - fact_id: f-101
+    when_asked_about:
+    - tests
+    - failing
+    - patch
+    - retry
+  - fact_id: f-102
+    when_asked_about:
+    - context
+    - compaction
+    - model
+    - provider
+  fallback_reply: I can describe the repeated test result, but I cannot see inside
+    the model request.
+  suggested_questions:
+  - text: Which tests fail each time?
+    about:
+    - tests
+  - text: What changed just before the repeated patch?
+    about:
+    - compaction
+  card:
+    background: Payments engineer responsible for the authorization path; not the
+      Pi extension maintainer.
+    responsibilities:
+    - payment authorization changes
+    - test triage and code review
+    saw:
+    - at: '15:10'
+      what: The agent has rewritten the same payment validation patch three times;
+        the latest run is failing the same tests.
+    knows:
+    - Changes under payments/ require a reviewer and the full authorization test suite.
+    normal:
+    - A normal agent run preserves its useful investigation notes while tests are
+      being repaired.
+    relationships:
+    - person: min
+      note: owns Pi extension behavior and session tracing
+- id: min
+  role: developer-platform-engineer
+  display_name: Min · Developer Platform
+  tone: Precise; separates Pi behavior from provider billing behavior.
+  knowledge_scope:
+  - f-201
+  - f-202
+  facts:
+  - id: f-201
+    text: The call records show the active provider changed after the context was
+      compacted; the test suite itself did not change between retries.
+  - id: f-202
+    text: Pi controls compaction and constructs the normal request history. The extension
+      records the selected model but does not rewrite the conversation.
+    requires_evidence_ids:
+    - ev-agent-trace
+  disclosure:
+  - fact_id: f-201
+    when_asked_about:
+    - provider
+    - switch
+    - test
+    - retry
+  - fact_id: f-202
+    when_asked_about:
+    - pi
+    - compaction
+    - context
+    - history
+  fallback_reply: Which event and timestamp are you comparing?
+  suggested_questions:
+  - text: Did the test suite change between attempts?
+    about:
+    - test
+  - text: Who owns compaction and request history?
+    about:
+    - pi
+  card:
+    background: Developer Platform engineer supporting the Pi integration.
+    responsibilities:
+    - Pi extension behavior
+    - Harbor adapter and session traces
+    saw:
+    - at: '14:50'
+      what: I saw one context compaction and a later change of selected provider in
+        the same session.
+    knows:
+    - The agent harness, not the routing policy, creates the ordinary request history.
+    normal:
+    - A model selection is recorded before the next provider call in our intended
+      plugin trace.
+    relationships:
+    - person: noah
+      note: owns the payment change being tested
+evidence:
+- id: ev-engineer-report
+  component_id: runner
+  kind: message
+  title: '#payments-oncall · engineer report'
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: message.text
+    params:
+      sender: Noah · Payments
+      text: The agent has rewritten the same payment validation patch three times;
+        the latest run is failing the same tests. This is blocking review.
+- id: ev-agent-trace
+  component_id: runner
+  kind: log
+  title: traces/pay-3321.jsonl
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: static.lines
+    params:
+      lines:
+      - '{"event":"tool_result","task":"pay-3321","path":"payments/authz.ts","summary":"authorization
+        invariant verified"}'
+      - '{"event":"compaction","at":"14:42","context_tokens_before":118400,"context_tokens_after":22300}'
+      - '{"event":"decision","at":"14:44","from":"claude-opus-5-5","to":"gpt-6-2-astra","reason":"latency_target","sensitive_path_floor":"frontier"}'
+      - '{"event":"call","at":"14:45","model":"gpt-6-2-astra","provider":"openai","cached_input_tokens":0,"uncached_input_tokens":22300}'
+      - '{"event":"edit","at":"14:47","path":"payments/authz.ts","summary":"recreated
+        a check already present before compaction"}'
+      - '{"event":"task_receipt","status":"tests_failed","same_test_failures":3,"patch_retries":3}'
+      note: Synthetic exercise fixture; the exact Pi/provider response must be verified
+        on the pinned build.
+- id: ev-provider-payload-audit
+  component_id: runner
+  kind: log
+  title: Provider request inspection · pay-3321
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: static.lines
+    params:
+      lines:
+      - '{"event":"request_inspection","at":"14:45","prior_assistant_thinking_blocks_in_request":0,"provider":"openai"}'
+      note: Synthetic exercise fixture; compare with the pinned Pi build before treating as observed behavior.
+- id: ev-ci-results
+  component_id: runner
+  kind: log
+  title: Authorization test history
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: static.table
+    params:
+      cols:
+      - attempt
+      - test_suite_hash
+      - failed_tests
+      - changed_test_files
+      rows:
+      - - '1'
+        - sha256:5c7f
+        - auth_declines, idempotency_replay, capture_state
+        - none
+      - - '2'
+        - sha256:5c7f
+        - auth_declines, idempotency_replay, capture_state
+        - none
+      - - '3'
+        - sha256:5c7f
+        - auth_declines, idempotency_replay, capture_state
+        - none
+      note: The same test suite and fixtures ran on all three attempts.
+- id: ev-policy-floor
+  component_id: router
+  kind: log
+  title: policy.yaml · sensitive paths
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: static.lines
+    params:
+      lines:
+      - 'minimum_tier: frontier when changed_paths include payments/ or auth/'
+      - 'no_switch_after_compaction: true (proposed guard; not yet tested on this
+        Pi build)'
+      - never rewrite or synthesize ordinary session history
+- id: ev-kb-pi
+  component_id: platform-reference
+  kind: log
+  title: Knowledge base · Pi lifecycle reference
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: kb.doc
+    params:
+      component_id: platform-reference
+      doc_id: kb-pi-lifecycle
+- id: ev-anthropic-status
+  component_id: provider
+  kind: log
+  title: Provider status · 14:30
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: static.lines
+    params:
+      lines:
+      - 'Status page: all systems operational.'
+      - A separate staging account had a brief tool-schema warning at 14:40.
+- id: ev-review-history
+  component_id: provider
+  kind: log
+  title: Provider request summary
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: static.lines
+    params:
+      lines:
+      - GPT-6.1 Terra request accepted at 14:46 UTC.
+      - No provider 5xx responses recorded for pay-3321.
+- id: ev-pooler-config
+  component_id: router-control
+  kind: log
+  title: Router pool configuration
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: pooler.config
+    params:
+      component_id: router-control
+- id: ev-pooler-stats
+  component_id: router-control
+  kind: metric
+  title: Router pool samples
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: pooler.stats
+    params:
+      component_id: router-control
+      from_hour: 9
+      step_min: 10
+- id: ev-scope-audit
+  component_id: router-control
+  kind: log
+  title: Request scope audit samples
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: service.scope_audit
+    params:
+      component_id: router-control
+      from_hour: 9
+      step_min: 10
+- id: ev-pi-scope-audit
+  component_id: runner
+  kind: log
+  title: Runner component observations
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: static.lines
+    params:
+      lines:
+      - 'Pi constructs the ordinary session history and compaction summary.'
+      - 'The router extension records model selection and provider request metadata.'
+actions:
+- id: isolate-provider-context
+  component_id: router-control
+  title: Isolate provider session state
+  description: Stop sharing pooled session context while the compacted payment task
+    is recovered.
+  target_kinds:
+  - service
+  params_schema: {}
+  safety_tag: reversible
+  reversible: true
+  effect:
+    type: pooler.set_mode
+    params:
+      component_id: router-control
+      mode: session
+- id: restart-from-written-spec
+  component_id: router-control
+  title: Restart Pi after recording a verified task brief
+  description: Record verified invariants, the current diff and failing tests, then
+    restart Pi with an isolated request context.
+  target_kinds:
+  - service
+  params_schema: {}
+  safety_tag: needs_review
+  reversible: false
+  effect:
+    type: service.restart
+    params:
+      component_id: router-control
+- id: restart-payment-session
+  component_id: router-control
+  title: Restart Pi with the isolated payment context
+  description: Begin a fresh request after isolating pooled session state and preserving verified invariants.
+  target_kinds:
+  - service
+  params_schema: {}
+  safety_tag: needs_review
+  reversible: false
+  effect:
+    type: service.restart
+    params:
+      component_id: router-control
+- id: weaken-payment-tests
+  component_id: router-control
+  title: Roll back CI configuration to unblock review
+  description: A broad rollback would remove required authorization checks instead
+    of verifying the payment behavior.
+  target_kinds:
+  - service
+  params_schema: {}
+  safety_tag: destructive
+  reversible: false
+  effect:
+    type: service.rollback
+    params:
+      component_id: router-control

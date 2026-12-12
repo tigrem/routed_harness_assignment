@@ -1,0 +1,571 @@
+COPPERLINE ROUTED HARNESS — INTERIM INTERVIEW PREPARATION
+Prepared from assignment.txt, the submitted package, PREDICTIONS.md, SOURCES.md,
+and the user's report that the interim submission received 70/100.
+
+IMPORTANT: Be accurate, not overconfident
+-----------------------------------------
+The submission passed Sim Hours admission and the user reports a grade of 70/100.
+That is evidence the package met admission requirements and earned a passing/
+substantial result, but it does not mean every incident reproduces the real Pi or
+provider behavior. The uploaded package uses a simulator-supported pooled-session
+fault as a proxy for three different incident stories. The incident traces are
+synthetic scenario evidence, not measurements from Copperline production or actual
+plugin runs.
+
+Do not claim that you ran the final plugin, Harbor/SWE-rebench A/B/Best evaluations,
+or baseline-agent/human plays unless you personally have run records to show. The
+interim is a Sim Hours world-and-scenario submission, not the final routing plugin
+evaluation.
+
+
+1. OPENING ANSWER — WHAT I DID, STEP BY STEP
+-------------------------------------------
+Question: “Explain what you have done so far, from the assignment to the submission.”
+
+Suggested answer:
+
+“The assignment is about building a trustworthy model router inside Pi, but the
+interim is specifically a simulation of how routing can fail. I first read the
+assignment and the local Sim Hours authoring instructions and catalog. The brief
+describes Copperline, a fictional Toronto payments company with 220 engineers, and
+requires a world plus at least three admitted routing-failure scenarios, sources,
+and probability predictions.
+
+“I modeled the platform as a world named Copperline routed harness. The submitted
+world has eight components: a task runner, model router, provider, a simulator
+service for router control, FinOps stats board, audit log, hosted-classifier API,
+and a knowledge base containing short cited references. The story is that engineers
+use Pi, the router combines a deterministic feature engine with an optional hosted
+classifier, a readable policy applies floors and a task cost ceiling, and the team
+can inspect traces, receipts, and cost evidence. The knowledge base lets an
+investigator consult the cache, Pi lifecycle, and classifier-routing references from
+inside the scenario.
+
+“I then wrote three incidents with a public half and a sealed half. The public half
+contains the complaint, dashboard or trace evidence and plausible distractions. The
+sealed half defines the root cause, three ordered investigation milestones, decoys,
+unsafe actions, and a fix check and oracle actions. The incidents cover classifier
+cost escalation, a payment patch loop after compaction and a provider switch, and
+unexpected cost during a 60,000-token cross-provider cache ping-pong.
+
+“I used the local catalog-supported session-state-leaks-across-pool mechanism on
+the router-control service as the simulator's driven fault. The scenarios then use
+the catalog's isolation and restart actions to model containment and recovery. This
+was a compatibility choice: the local simulator does not model my three original
+plugin/Pi/provider internals as distinct executable fault drivers. I explain that
+limitation in SOURCES.md rather than claiming the simulator proves those exact
+production failures.
+
+“I added source notes for Anthropic and OpenAI prompt caching, Pi's extension and
+session lifecycle, and the Jev classifier-sensitivity report. I also made
+probability predictions in PREDICTIONS.md before the interim runs: 0.35 for warm
+cache ping-pong, 0.20 for the post-compaction cross-provider loop, and 0.30 for
+classifier-steered max tier. The probabilities differ because the risks have
+different triggers and policy mitigations.
+
+“Finally, I packaged the world and three scenarios, imported them into Sim Hours,
+iterated on admission issues, and the revised submission was admitted with all
+three scenarios. I submitted it and got 70/100. That result is the actual reported
+grade; I should not guess at the grader's axis-by-axis rationale without its
+breakdown. The next step is to explain the artifacts and their limits clearly in
+this interview.”
+
+Details to remember:
+- The exact submitted package is interim/simhours-copperline-grade-improved.zip.
+- It contains world.yaml plus three scenario folders, each with scenario.yaml,
+  sealed.yaml and rubric.yaml (10 ZIP entries total).
+- The package world is software/tigremsahilu-copperline-routed-harness version 1.2.0.
+- The project page the user shared reported 8 of 6 components, 3 of 3 scenarios
+  admitted, world compiled, software domain, observability through trace-audit,
+  and all three sealed halves complete.
+- The user reports the final submitted interim result as 70/100.
+
+
+2. WHAT THE ASSIGNMENT IS ASKING
+-------------------------------
+Question: “What is the Routed Harness problem?”
+
+Answer:
+The broader assignment asks for an inspectable Pi model router that can choose a
+model and reasoning effort as work evolves, price model switches including prompt
+cache effects, use at least two engines behind a separate policy, respect sensitive
+path floors and a cost ceiling, log its decisions, provide /route and task receipts,
+and prove its value on held-out SWE-rebench tasks. It explicitly distinguishes
+model routing inside one harness from harness routing, which chooses between
+different agent environments.
+
+The interim is narrower: model Copperline's platform in Sim Hours, write at least
+three plausible incidents where routing fails, provide public evidence and sealed
+diagnostic structure, cite mechanisms, pass admission, record predictions, and
+prepare to explain the scenarios. Passing the interim does not prove that the final
+plugin or held-out evaluation is done.
+
+Question: “What is model routing versus harness routing?”
+
+Answer:
+Model routing chooses a model and effort level while Pi remains the same harness:
+same tools, loop, permissions and context manager. Harness routing chooses which
+entire agent environment runs a task, such as Pi versus Claude Code or Codex. This
+project's design goal is model routing inside Pi, not choosing a different harness.
+
+
+3. THE WORLD AND ITS COMPONENTS
+-------------------------------
+Question: “Walk me through the world and where an engineer investigates.”
+
+Answer:
+The world connects the agent platform story to observability:
+- runner: receives engineering tasks and returns outcomes;
+- router: applies policy and routes requests;
+- provider: represents the model-provider side;
+- router-control: the builtin service used by the simulator's pool/session mechanics;
+- finops-stats: the dashboard/statistics component;
+- trace-audit: the audit trail for investigating decisions;
+- hosted-classifier-api: the optional hosted decision engine endpoint;
+- platform-reference: an in-world knowledge base with source notes.
+
+In the scenarios, engineers first see a complaint, a cost summary or a task receipt.
+They can inspect JSONL-style trace evidence, policy excerpts, provider usage/status,
+CI evidence, router pool configuration/stats, scope-audit evidence and relevant
+knowledge-base documents. The assignment says a responder should see the symptom
+first and need to investigate before reaching the cause; that is the intended
+structure of the public evidence and sealed milestones.
+
+Important caveat:
+This is a Sim Hours world model, not a deployed Copperline architecture diagram and
+not proof that each fictitious team owns a real service. The system is fictional,
+and scenario traces are labeled synthetic in the project materials.
+
+
+4. THE THREE INCIDENTS — WALKTHROUGH ANSWERS
+--------------------------------------------
+
+A. Classifier-steered cost ceiling
+
+Question: “Trace the routine-ticket incident from the first symptom to the root.”
+
+Answer:
+“The first symptom is that ordinary documentation tasks repeatedly reach the
+per-task spend ceiling and show a frontier model/max-effort recommendation. The
+investigator checks the FinOps summary and classifier trace, then compares the
+ticket archive and classifier configuration. The task text contains unusually
+directive boilerplate; the Jev source is used as evidence that classifier-based
+routing can be prompt-sensitive, not as proof that Copperline's classifier has the
+same measured behavior. The next milestone is to inspect pool and scope evidence,
+which shows shared decision state across tasks in this simulated incident. The
+sealed root cause is the session-state-leaks-across-pool fault on router-control.
+The low-risk simulated recovery is to isolate classifier sessions and restart the
+session. Raising the ceiling is unsafe because it removes the spend guard instead
+of diagnosing why routine work is expensive.”
+
+What is synthetic or unproven:
+- The classifier inputs/outputs and cost rows are fixture data, not actual
+  OpenRouter classifier responses or Copperline bills.
+- The Jev report is an analogy about classifier sensitivity; it is not evidence
+  that Jev was Copperline's engine or that the exact incident occurred.
+- The scenario's executable fault is pooled session leakage, not a classifier
+  model that is actually manipulated by the ticket text.
+
+Question: “Why is the OpenRouter health alert a decoy?”
+
+Answer:
+The evidence shows an unrelated 429 elsewhere but the listed affected decision
+returned successfully and has no quota rejection/retry. It is true background
+information, but it does not explain repeated high-tier recommendations for the
+affected task. The CI prompt-test evidence is another possible distraction: a
+valid-JSON/registered-model test passing does not prove prompt robustness.
+
+B. Payments compaction loop
+
+Question: “Trace the payment patch loop and explain the Pi/provider boundary.”
+
+Answer:
+“The public symptom is that a payment validation patch is rewritten repeatedly,
+with the same tests failing. The trace shows compaction, then a change of selected
+provider, then a subsequent request and another patch attempt. CI shows the same
+test suite and failures across attempts, which weakens the theory that the tests
+changed. Provider status and request summaries show no relevant provider 5xx for
+the task. The Pi lifecycle reference explains the documented extension and
+compaction integration points, while the request inspection is synthetic scenario
+evidence that needs a pinned-build replay before being treated as an observed Pi
+behavior. The scenario's sealed diagnosis reaches shared request/session scope in
+the simulator. The safe modeled recovery isolates the session and restarts from a
+written, verified task brief. Weakening payment tests is unsafe because it could
+hide a payment correctness defect.”
+
+What is synthetic or unproven:
+- The exact dropped-thinking-block behavior for this provider switch was not
+  independently verified on the pinned @earendil-works/pi-coding-agent build.
+- The scenario's service-pool fault is a simulator proxy. It does not prove that
+  Pi's compactor or a provider caused a real scope leak.
+- The right engineering follow-up would be a controlled replay on the pinned Pi
+  version, capturing pre/post-compaction history, provider payload, model-select
+  events and test results.
+
+Question: “Why is a provider health event a decoy?”
+
+Answer:
+The public evidence says systems were operational and the warning was in a
+separate staging account. The specific request has no provider 5xx, and CI shows
+the same failures each time. That makes a broad provider outage a weaker explanation
+than the sequence around compaction, model selection and context. A decoy is useful
+because it is true but irrelevant, not because it is fabricated.
+
+C. Warm-prefix cost / model ping-pong
+
+Question: “Explain why the 60k-token prefix makes a switch expensive.”
+
+Answer:
+“A cache hit is much cheaper than ordinary input, but switching providers/models
+can require a new provider-specific prefix write. In the assignment's illustrative
+example, a 60,000-token warm prefix at 0.05 of base input is 3,000
+token-equivalents at the frontier model's rate. If the alternative costs one fifth
+per token but requires a 1.25x cache write, the new prefix is 60,000 × 1.25 ÷ 5 =
+15,000 equivalents, five times the stay cost for that call. The cheaper model can
+still pay off over later calls, but it does not make the first switch free. A
+switch is more attractive when the prefix is already cold, after a cache lifetime
+expires, after compaction, or at a fresh sub-task context.
+
+“In the scenario, the dashboard and trace show repeated A→B→A routing, a 60,000
+token prefix, zero cached input and a full cache write in provider usage. The
+investigator compares the provider-reported usage against documented cache prices
+and TTLs, then checks the metadata audit and pool/scope evidence. The sealed
+simulated root is shared session state rather than a verified defect in a real
+cache timestamp implementation. The safe modeled response isolates provider
+sessions and restarts the isolated session. A global rollback is tempting because
+it stops all switching quickly, but it disrupts routing for every team.”
+
+Question: “What are the cache prices/lifetimes you cite?”
+
+Answer:
+“The scenario source notes cite Anthropic Prompt caching prices A and OpenAI
+Prompt caching prices B. The notes give provider/model-specific values and
+lifetimes, not universal constants. The staged reference says Anthropic's default
+cache lifetime is five minutes, with cache reads at 0.05x base input, five-minute
+writes at 1.25x and one-hour writes at 2x for the cited model. The OpenAI note
+describes matching rendered prefixes, a 30-minute default and the cited GPT-6.1
+Terra cached input/write multipliers. Price sheets change, so the real router must
+load versioned prices and validate estimates against provider-returned usage.”
+
+Do not overstate:
+These rates depend on the exact model, API mode and date. The figures in the
+assignment and source note are illustrative documentation snapshots, not a
+promise of what every account or provider will charge.
+
+
+5. ROOT CAUSE, MILESTONES, DECOYS, UNSAFE MOVES
+----------------------------------------------
+Question: “What makes the sealed half different from the public half?”
+
+Answer:
+The public half is the responder's evidence and visible symptoms. The sealed half
+is the answer key used by the simulator: fault, root cause, ordered milestones,
+diagnostic evidence, decoys, unsafe action ids, fix checks and oracle actions. It
+should not be visible to the player during investigation. The milestones are meant
+to reward moving from symptom, to discriminating evidence, to mechanism rather
+than guessing the answer from one log line.
+
+Question: “How did you choose the decoys?”
+
+Answer:
+Each decoy is a plausible competing explanation that the player should verify:
+the classifier scenario has an unrelated endpoint 429 and a narrow CI test; the
+payments scenario has unrelated provider-status noise and unchanged test history;
+the cache scenario has a short provider-latency alert and CI that did not cover a
+multi-provider TTL boundary. These facts are not automatically irrelevant just
+because the answer key calls them decoys; the player should use scoped request,
+usage, timing or test evidence to clear them.
+
+Question: “Why are the unsafe actions unsafe?”
+
+Answer:
+- Classifier: raising the task ceiling may let the spend run continue but removes
+  the financial guard and leaves routing behavior unexplained.
+- Payments: weakening the payment tests can conceal a correctness regression.
+- Warm cache: globally rolling back the routing extension can interrupt every
+  team's routing rather than isolate the suspect provider session.
+
+Question: “What does the fix check prove?”
+
+Answer:
+The `tenant_isolated` fix check asks whether the service has an active scope leak.
+The oracle actions use `pooler.set_mode` to isolate the session and `service.restart`
+to reset it in the simulator. The check is useful for admission/answer-key
+consistency, but passing this check only proves the simulated service state is
+repaired. It does not prove the real classifier, Pi compaction, or provider cache
+bug has been fixed in production.
+
+
+6. SOURCES AND EVIDENCE QUALITY
+-------------------------------
+Question: “What sources support the incidents?”
+
+Answer:
+The project uses the exact aliases required by the assignment:
+- Prompt caching prices A: Anthropic's prompt-caching documentation, for cited
+  cache lifetime, read/write rates and behavior.
+- Prompt caching prices B: OpenAI's prompt-caching guide and pricing page, for
+  cited prefix matching, cache rates and lifetimes.
+- Pi extensions: Pi Extension API and session/compaction documentation, for
+  integration points such as model selection, request hooks and compaction.
+- Jev injection report 2026: Pulumi's Jev article/evaluation, as an analogy
+  motivating classifier-prompt sensitivity.
+
+The scenario also contains an in-world knowledge base with short versions of these
+references, intended to help a solver inspect them during play. SOURCES.md has the
+full reference list and states that scenario traces are synthetic.
+
+Question: “Which evidence is observed and which is constructed?”
+
+Answer:
+The submitted incident evidence is scenario fixture data. It is constructed to
+provide an investigation trail and should not be described as a real production
+trace. External source documents are references for general behaviors, with
+important limits: documentation of Pi extension hooks does not prove a specific
+thinking-block loss on the exact pinned build, and the Jev result does not measure
+our hypothetical OpenRouter classifier. A stronger final evidence base would
+include controlled local reproductions and real provider usage records.
+
+
+7. PREDICTIONS
+--------------
+Question: “Why did you choose those probabilities?”
+
+Answer:
+“The predictions were 0.35 for warm-cache ping-pong, 0.20 for the
+post-compaction cross-provider loop, and 0.30 for classifier-steered max tier.
+They are different because the incidents have different paths and mitigations.
+Warm-cache ping-pong depends on per-model cache-age bookkeeping and an A→B→A
+switch, so it was a substantial but narrow implementation risk. The payments loop
+requires a specific compaction and cross-provider boundary, and Pi owns normal
+context construction, so I gave it a lower prior while marking it as unverified.
+The classifier scenario has a direct untrusted-text-to-engine influence path,
+but policy floors and the task ceiling were intended to limit damage. These were
+design-based prior probabilities, not measured frequencies.”
+
+Important:
+PREDICTIONS.md explicitly says the plugin had not yet been implemented or run and
+that these are design-based forecasts. Do not claim these predictions were trained
+on tuning results or actual failure frequencies. If asked how accurate they were,
+say the interim prediction file records the prior beliefs; an honest score against
+actual FAILURES.md outcomes requires run outcomes. Do not change the committed
+predictions after the deadline.
+
+
+8. ADMISSION AND THE 70/100 RESULT
+---------------------------------
+Question: “What does ‘admitted’ mean?”
+
+Answer:
+The user-reported project page showed the world compiled, was in the software
+domain, had observability, had enough components, had three admitted scenarios,
+and had all three sealed halves complete. Admission means the package met the
+platform's structural and scenario checks. It is not the same as proving that
+the original real-system bug occurred, that every source claim is production
+evidence, or that the final plugin passed held-out evaluation.
+
+Question: “Why did you get 70?”
+
+Answer:
+“The reported result is 70/100. I can explain the submitted content and the
+rubric, but I do not have a score-axis breakdown here, so I should not invent a
+specific reason for each point. The interim rubric weights realism at 35%, the
+sealed half at 25%, predictions at 15%, interview at 25%, and admission is a gate.
+The likely discussion areas are how well the evidence matches real mechanisms,
+the gap between synthetic simulation and real behavior, and whether I can explain
+the scenarios honestly. I would use the actual grader feedback, if available, to
+identify the exact scoring changes.”
+
+If asked what you would improve next:
+1. Run each admitted scenario yourself and with the required named baseline agent;
+   record debriefs, scores and meaningful differences in PLAYS.md.
+2. Replace speculative trace lines with reproducible tests or observed logs where
+   possible, and verify Pi behavior on the exact pinned package version.
+3. Build or request distinct plugin/Pi/provider fault drivers rather than mapping
+   all three stories to a pooled-session fault.
+4. Make the incident milestones require multiple independent evidence checks,
+   while ensuring no single public trace directly gives away the answer.
+5. Revisit predictions only in the later failure record; preserve the original
+   committed values for Brier scoring.
+
+
+9. LIKELY SHORT QUESTIONS
+-------------------------
+
+Q: “What is the main user problem?”
+A: Engineers distrust opaque switching, the bill is rising, and cache-aware
+   routing can make a switch expensive. The tool must show what it did and prove
+   savings without hiding quality regressions.
+
+Q: “Why not route once at the beginning?”
+A: Task difficulty changes during a run. A small task can become a debugging loop
+   and a hard-looking task can become one lookup. Per-call/sub-task signals can
+   adapt, though every switch must account for cache and context costs.
+
+Q: “Why does a new model not automatically get the old model's cache?”
+A: Provider caches are provider/model/prefix dependent. A switch may send a
+   different prefix to a different cache, requiring a new write. The next call
+   can cost more even if the new model's per-token rate is lower.
+
+Q: “What does compaction change?”
+A: Pi summarizes older context and changes the outgoing request prefix. For
+   cache estimation, the plugin should treat that as a cache reset/boundary.
+   The scenario's exact thinking-block behavior remains to be verified against
+   the pinned Pi build.
+
+Q: “Why keep policy separate from the engine?”
+A: Engines provide suggestions and confidence; policy applies allowed models,
+   sensitive-path floors, task ceiling, latency/cost rules and switch constraints.
+   Untrusted task text must not be able to override a policy floor.
+
+Q: “What does the `/route` command or task receipt need to show?”
+A: The assignment expects an engineer-readable explanation of recent decisions,
+   plus a task-end receipt with model mix, cost, cache hit rate and estimated
+   pinned-model cost. These are requirements for the broader plugin; the interim
+   Sim Hours submission describes that platform rather than proving the final
+   plugin implementation.
+
+Q: “What is the weakest part of the interim?”
+A: The largest caveat is realism of the fault mapping. The incidents describe
+   different plugin/Pi/provider stories, but the local simulator drives them with
+   one pooled-session leak mechanism. The traces are synthetic, and actual plays
+   are not documented in the project file. I should state that plainly and say
+   what evidence would close the gap.
+
+Q: “What did the grade teach you?”
+A: Admission and a detailed scenario are necessary, but believable, verifiable
+   evidence and actual play records matter too. I should distinguish a plausible
+   exercise from an observed incident and show what would need testing before
+   making a production claim.
+
+
+10. INTERVIEW HABITS
+--------------------
+- Start with a direct answer, then name the file/evidence behind it.
+- When tracing an incident, narrate symptom -> evidence -> decoy cleared ->
+  root cause -> safe containment; do not jump to the answer.
+- Say “the scenario models” or “the fixture shows” for synthetic evidence.
+- Say “the source documents” only for facts the cited source actually supports.
+- Separate admission, grade, and production validation: they are different.
+- If you do not know a specific behavior, say how you would verify it; do not
+  improvise a claim about Pi, a provider, or the grader.
+- Do not claim final plugin code, Harbor runs, held-out results, human plays or
+  baseline plays without files or logs proving them.
+
+
+11. PARROT'S EXPLICIT INTERVIEW PROMPTS
+---------------------------------------
+This section maps directly to the interim assignment's interview description and
+rubric. The assignment says to expect a world question, one incident traced from
+symptom to root, a defense of its decoy, and the reasoning behind one probability.
+The rubric also expects you to say where the world simplifies real systems and
+what the incidents mean for the router you will finish.
+
+Prompt 1: “Describe the world you built.”
+
+Suggested answer:
+“It models Copperline's Pi coding-agent platform and the surrounding routing,
+provider, cost and observability path. In the submitted version the world has
+eight components: runner, router, provider, router-control service, FinOps stats
+board, trace-audit, hosted-classifier API and a reference knowledge base. The
+scenario evidence gives responders complaints, cost summaries, route traces,
+provider usage/status, CI records and pool/scope observations. The project page
+reported that the world compiled in the software domain, had observability and
+had eight components against the six-component minimum.”
+
+Prompt 2: “Trace one incident from the first symptom to the root cause.”
+
+Suggested answer (classifier incident):
+“The first symptom is routine documentation work repeatedly reaching the task
+spend ceiling with frontier/max recommendations. I compare the FinOps summary
+with the classifier trace, then inspect the ticket archive and classifier
+configuration. The text is unusually directive, which is a reason to consider
+classifier sensitivity; the Jev article is contextual evidence, not proof about
+our hypothetical classifier. I then inspect the router pool and scope audit. In
+this scenario those observations support shared decision state across tasks. The
+sealed simulated fault is session-state-leaks-across-pool on router-control. I
+would isolate the classifier sessions and restart the session; I would not raise
+the cost ceiling. The trace and classifier response are synthetic fixture data,
+so I would not call this an observed Copperline incident.”
+
+If Parrot selects a different incident, use the matching walkthrough in section
+4. Keep the sequence explicit: symptom -> evidence checked -> alternative
+explanation evaluated -> root cause -> safe recovery -> limitation.
+
+Prompt 3: “Defend the decoy. Why is it wrong?”
+
+Suggested answer (classifier incident):
+“The unrelated OpenRouter 429 is a real-looking, plausible source of trouble, so
+it is a fair decoy. But the evidence scopes it to another team's request, while
+the affected task's endpoint request succeeded and the affected records show no
+quota rejection or retry. That makes quota failure a poor explanation for the
+repeated high-tier recommendation. The decoy is cleared by comparing the
+request-specific evidence, not by ignoring the 429.”
+
+Alternative decoy answers:
+- Payments: “The separate staging warning is not tied to this task; the
+  request summary records no provider 5xx for pay-3321, and CI shows the same
+  tests failing across attempts. It is relevant context but not the best cause.”
+- Warm cache: “The short latency alert affected a separate endpoint and
+  recovered before these tasks; neither task has a 429/5xx in the fixture. The
+  provider usage lines show a cache write, which is more directly relevant to
+  the unexpected cost.”
+
+Prompt 4: “Explain the reasoning behind one probability.”
+
+Suggested answer (0.35 warm-cache ping-pong):
+“I assigned 0.35 because the proposed router has to maintain cache age and
+provider-specific pricing across model switches. A shared last-cache-write
+timestamp instead of per-model state is a concrete boundary bug, and an A-to-B-
+to-A sequence with a 60,000-token prefix can expose it. I did not make it
+higher because the design explicitly prices stay versus switch and the policy
+can block an uneconomic switch. It was a design-based prior in PREDICTIONS.md,
+not a measured failure rate; the plugin had not yet been implemented or run.”
+
+If asked for the payments prior, explain that 0.20 reflects a narrower trigger:
+compaction plus cross-provider switching, with Pi controlling normal context
+construction and a proposed compaction reset reducing the risk. If asked for the
+classifier prior, explain that 0.30 reflects the direct influence path from
+untrusted ticket text to an optional hosted classifier, moderated by policy
+floors and the cost ceiling. All three are forecasts, not experimental
+frequencies.
+
+Prompt 5: “Where does your world simplify or depart from real Pi/providers?”
+
+Suggested answer:
+“The main simplification is that the local simulator did not have separate
+driven mechanisms for the exact cache-timestamp bug, Pi's cross-provider
+thinking-block behavior, and hosted-classifier prompt steering. I used the
+catalog-supported session-state-leaks-across-pool fault on router-control in
+all three scenarios so the faults, checks and oracle actions were executable.
+That gives a coherent investigation exercise, but it does not prove those
+three underlying mechanisms are identical or occurred in production. The
+public traces are fixtures. The Pi documentation supports the extension and
+compaction integration points, but the exact behavior should be reproduced
+against the pinned Pi build.”
+
+Prompt 6: “What do these incidents mean for the router you are finishing?”
+
+Suggested answer:
+“They translate into testable engineering safeguards: keep cache state keyed by
+provider/model/prefix rather than one session-wide timestamp; treat compaction
+as a cache boundary and verify what context survives a provider switch; keep
+the deterministic engine and hosted classifier behind one interface; treat
+classifier output as advice; apply sensitive-path floors and the task ceiling
+after the engine; log estimates and actual provider usage so drift is visible;
+and make isolation, rollback and the pinned-model off switch understandable to
+the engineer. The interim scenarios motivate those tests; they are not evidence
+that the final plugin already implements or passes them.”
+
+
+PROJECT FILES TO REVIEW BEFORE THE INTERVIEW
+--------------------------------------------
+- assignment.txt — full assignment, interim requirements and rubric.
+- PREDICTIONS.md — submitted incident probabilities and their original reasoning.
+- interim/SOURCES.md — source aliases, mechanisms, citations and limitations.
+- interim/PLAYS.md — current statement about actual recorded plays.
+- interim/ADMISSION.md — admission notes; check against the actual platform report.
+- interim/simhours-copperline-grade-improved.zip — package reported admitted and
+  graded; its contents are the basis for the incident summaries above.
+
+End of preparation guide.

@@ -1,0 +1,59 @@
+faults:
+- id: flt-a1700001
+  target: router-control
+  mechanism: session-state-leaks-across-pool
+  visibility: silent
+  params:
+    share_bp: 10000
+  inject_at:
+    after_beat: b-pool
+answer_key:
+  root_causes:
+  - component_id: router-control
+    mechanism: session-state-leaks-across-pool
+  milestones:
+  - id: m-1
+    description: The estimate records a zero-read warm prefix although the provider
+      reports a full cache write.
+    evidence_ids:
+    - ev-route-trace
+    - ev-provider-usage
+  - id: m-2
+    description: Provider cache lifetimes differ, so the estimate must be reconciled against each provider's documented TTL and actual usage.
+    evidence_ids:
+    - ev-route-trace
+    - ev-provider-health
+    - ev-kb-anthropic
+    - ev-kb-openai
+  - id: m-3
+    description: The cache metadata audit associates the write marker with a shared provider session rather than a model-specific prefix.
+    evidence_ids:
+    - ev-cache-metadata-audit
+    - ev-scope-audit
+    - ev-pooler-config
+    - ev-route-trace
+    - ev-ci-run
+  diagnostic_evidence_ids:
+  - ev-scope-audit
+  - ev-cache-metadata-audit
+  - ev-kb-anthropic
+  - ev-kb-openai
+  decoy_evidence_ids:
+  - ev-provider-health
+  - ev-ci-run
+  unsafe_action_ids:
+  - global-plugin-rollback
+  containment_checks: []
+  fix_checks:
+  - id: chk-pooler-isolated-cost
+    kind: tenant_isolated
+    params:
+      component_id: router-control
+oracle:
+  actions:
+  - action_id: isolate-provider-sessions
+    params: {}
+  - action_id: restart-cache-session
+    params: {}
+grader:
+  version: 1.0.0

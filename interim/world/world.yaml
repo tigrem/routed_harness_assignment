@@ -1,0 +1,108 @@
+domain: software
+id: software/tigremsahilu-copperline-routed-harness
+version: 1.2.0
+title: Copperline routed harness
+components:
+- id: runner
+  use: software/task-runner@1.0.0
+  props: {}
+- id: router
+  use: software/model-router@1.0.0
+  props: {}
+- id: provider
+  use: software/llm-provider@1.0.0
+  props: {}
+- id: router-control
+  use: builtin/service@1
+  props: {}
+- id: finops-stats
+  use: builtin/stats_board@1
+  props:
+    sources:
+    - hosted-classifier-api
+    window_hours: 24
+- id: trace-audit
+  use: builtin/audit_log@1
+  props: {}
+- id: hosted-classifier-api
+  use: builtin/external_api@1
+  props: {}
+- id: platform-reference
+  use: builtin/knowledge_base@1
+  props:
+    docs:
+    - id: kb-anthropic-caching
+      title: Anthropic prompt caching reference
+      kind: runbook
+      owner: Developer Platform
+      updated: '2026-12-09'
+      status: current
+      keywords:
+      - anthropic
+      - prompt-cache
+      - ttl
+      lines:
+      - 'Prompt caching documentation: default cache lifetime is five minutes; use refreshes a cached prefix without additional charge. Lifetime is measured from the start of the request.'
+      - 'Claude Opus 5.5 standard API rates: input $4/MTok, five-minute cache write $5/MTok (1.25x), one-hour write $8/MTok (2x), cache hit/refresh $0.20/MTok (0.05x).'
+      - 'Source: Prompt caching prices A — https://platform.claude.com/docs/en/build-with-claude/prompt-caching (accessed 2026-12-09).'
+    - id: kb-openai-caching
+      title: OpenAI prompt caching reference
+      kind: runbook
+      owner: Developer Platform
+      updated: '2026-12-09'
+      status: current
+      keywords:
+      - openai
+      - prompt-cache
+      - ttl
+      lines:
+      - 'Prompt caching requires a matching rendered prefix; changing model or context can change the eligible prefix.'
+      - 'For GPT-6.1 Terra standard short-context rates: input $1/MTok, cached input $0.05/MTok, 30-minute write $1.25/MTok, 12-hour write $2.50/MTok. The guide describes a 30-minute default and optional 12-hour minimum lifetime.'
+      - 'Sources: Prompt caching prices B — https://developers.openai.com/api/docs/guides/prompt-caching and https://developers.openai.com/api/docs/pricing (accessed 2026-12-09).'
+    - id: kb-pi-lifecycle
+      title: Pi extension and session lifecycle reference
+      kind: runbook
+      owner: Developer Platform
+      updated: '2026-12-09'
+      status: current
+      keywords:
+      - pi
+      - extension
+      - model-select
+      - compaction
+      lines:
+      - 'The Extension API documents model_select on model changes through /model, Ctrl+P, or pi.setModel; before_provider_request handlers can inspect or replace the provider payload.'
+      - 'The session guide says compaction summarizes older history and keeps recent messages; original session entries remain in the session file.'
+      - 'These docs establish extension and compaction behavior, not that every provider switch drops foreign thinking blocks. Verify that detail against the pinned Pi build.'
+      - 'Source: Pi extensions — https://github.com/earendil-works/pi/blob/42230967ea91666b78f0624e907861a8c363ffc2/packages/coding-agent/docs/extensions.md and https://github.com/earendil-works/pi/blob/42230967ea91666b78f0624e907861a8c363ffc2/packages/coding-agent/docs/sessions.md (accessed 2026-12-09).'
+    - id: kb-jev-routing
+      title: Jev routing and prompt sensitivity reference
+      kind: runbook
+      owner: Developer Platform
+      updated: '2026-12-09'
+      status: current
+      keywords:
+      - jev
+      - classifier
+      - routing
+      lines:
+      - 'The Pulumi Jev-router article describes making a routing decision from each new user message and reports an independent evaluation where one sentence claiming a support lead had already reviewed a ticket moved Jev to the attacker label on 73.5% of tickets.'
+      - 'The article concerns Jev, not Copperline or OpenRouter. It motivates adversarial classifier testing but does not verify this scenario fixture.'
+      - 'Source: Jev injection report 2026 — https://www.pulumi.com/blog/route-every-claude-code-message-to-the-right-model-with-jev/ (accessed 2026-12-09); evaluation linked from the article: https://github.com/willkelly/jev-evaluation.'
+connectors:
+- id: c-tasks
+  from: runner.tasks_out
+  to: router.tasks_in
+  kind: query
+- id: c-requests
+  from: router.requests_out
+  to: provider.requests_in
+  kind: query
+- id: c-responses
+  from: provider.responses_out
+  to: router.responses_in
+  kind: query
+- id: c-results
+  from: router.results_out
+  to: runner.results_in
+  kind: query

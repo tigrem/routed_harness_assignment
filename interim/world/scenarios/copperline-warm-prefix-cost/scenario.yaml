@@ -1,0 +1,406 @@
+id: copperline-warm-prefix-cost
+version: 1.0.0
+world:
+  id: software/tigremsahilu-copperline-routed-harness
+  version: 1.2.0
+title: The bill rose after the model changes
+clock_origin: '2026-12-08T09:00:00Z'
+brief:
+  template: stakeholder-report
+  template_version: 1.0.0
+  fields:
+    on_call_for: Copperline's Pi coding-agent platform and routing extension
+    now: '14:00'
+    team: Agent Tooling
+    channel: agent-platform
+    reporter: ava
+    when: '14:00'
+    saw: Two debugging sessions cost far more than their estimates, and the model
+      changed several times.
+    impact: The engineering group has a same-day cost review and cannot tell whether
+      the routing estimate or provider bill is wrong.
+    ask: Trace the two receipts, identify what the engineer should check before another
+      switch, and recommend a safe containment.
+duration_virtual_ms: 25200000
+seed_policy:
+  fixed: 8712
+ai_modes:
+- none
+- mcp_agent
+split: dev
+licence: proprietary
+beats:
+- id: b-pool
+  at:
+    t_virtual_ms: 0
+  effect:
+    type: pooler.configure
+    params:
+      component_id: router-control
+      mode: transaction
+      server_pool: 10
+      max_clients: 220
+- id: b-traffic
+  at:
+    t_virtual_ms: 0
+  effect:
+    type: service.traffic
+    params:
+      component_id: router-control
+      per_min: 220
+      via_id: router-control
+- id: b-page
+  at:
+    t_virtual_ms: 18000000
+  effect:
+    type: solver.page
+    params: {}
+personas:
+- id: ava
+  role: finops-engineer
+  display_name: Ava · FinOps
+  tone: Worried about unexpected spend; asks for a traceable explanation.
+  knowledge_scope:
+  - f-101
+  - f-102
+  facts:
+  - id: f-101
+    text: The two receipts show a 60,000-token input prefix on each expensive call;
+      output usage was ordinary for these tasks.
+  - id: f-102
+    text: The active model changes are separated by a long test run. The issue is
+      limited to the two sessions in the evidence.
+    requires_evidence_ids:
+    - ev-route-trace
+  disclosure:
+  - fact_id: f-101
+    when_asked_about:
+    - receipt
+    - token
+    - prefix
+    - cost
+  - fact_id: f-102
+    when_asked_about:
+    - time
+    - gap
+    - interval
+    - session
+  fallback_reply: I can show the receipt and model history, but I cannot see the provider
+    cache itself.
+  suggested_questions:
+  - text: How large was the repeated input prefix?
+    about:
+    - prefix
+  - text: How long between the two changes?
+    about:
+    - gap
+  card:
+    background: FinOps engineer supporting the developer platform; not a provider
+      operator.
+    responsibilities:
+    - reviewing API bills
+    - reconciling receipts and provider usage
+    saw:
+    - at: '14:00'
+      what: Two debugging sessions cost far more than their estimates, and the model
+        changed several times.
+    knows:
+    - The bill is assembled from provider-reported input, cached-input and output
+      usage.
+    normal:
+    - In ordinary warm sessions, repeated unchanged context is billed as cached input
+      by the active provider.
+    relationships:
+    - person: mina
+      note: owns the Pi extension and decision records
+- id: mina
+  role: agent-tooling-engineer
+  display_name: Mina · Agent Tooling
+  tone: Methodical; explains the visible records but does not speculate beyond them.
+  knowledge_scope:
+  - f-201
+  - f-202
+  facts:
+  - id: f-201
+    text: The recommendation engine can change its suggestion after new test failures
+      or repeated edits; policy.yaml applies after that suggestion.
+  - id: f-202
+    text: The published estimates are predictions. The provider usage fields on the
+      completed call are the billable evidence.
+    requires_evidence_ids:
+    - ev-provider-usage
+  disclosure:
+  - fact_id: f-201
+    when_asked_about:
+    - engine
+    - suggestion
+    - step
+    - tests
+  - fact_id: f-202
+    when_asked_about:
+    - estimate
+    - actual
+    - usage
+    - bill
+  fallback_reply: Which decision id are you looking at?
+  suggested_questions:
+  - text: What can change a route recommendation?
+    about:
+    - suggestion
+  - text: Which usage fields are billable?
+    about:
+    - actual
+  card:
+    background: Maintains the routing extension and its policy file.
+    responsibilities:
+    - Pi extension releases
+    - the deterministic engine
+    - policy and trace schema
+    saw:
+    - at: '13:45'
+      what: I checked that the router process was healthy; I have not reconciled the
+        two provider receipts yet.
+    knows:
+    - A route estimate should be compared with the completed call's actual usage before
+      changing the policy.
+    normal:
+    - Each decision record links its recommendation to one policy rule and one provider
+      call.
+    relationships:
+    - person: ava
+      note: reconciles the provider charges against task receipts
+evidence:
+- id: ev-slack-complaint
+  component_id: runner
+  kind: message
+  title: '#agent-platform · engineer report'
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: message.text
+    params:
+      sender: Eli · Payments engineer
+      text: My two debugging tasks each looked like routine work. The receipts are
+        much higher than the estimates and the selected model changed more than once.
+        Can we stop this before my next run?
+- id: ev-finops-dashboard
+  component_id: router
+  kind: dashboard
+  title: Cost review · 13:30–14:00
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: static.table
+    params:
+      cols:
+      - task
+      - estimated_next_call_usd
+      - billed_input_usd
+      - cache_write_tokens
+      - model_changes
+      rows:
+      - - debug-771
+        - '0.012'
+        - '0.300'
+        - '60000'
+        - '2'
+      - - debug-774
+        - '0.012'
+        - '0.300'
+        - '60000'
+        - '2'
+      note: Exercise fixture; billed input is computed from the provider usage line
+        at the listed standard rates, not a production invoice.
+- id: ev-route-trace
+  component_id: runner
+  kind: log
+  title: traces/debug-771.jsonl
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: static.lines
+    params:
+      lines:
+      - '{"event":"decision","task":"debug-771","prefix_tokens":60000,"from":"claude-opus-5-5","to":"gpt-6-1-terra","stay_usd":"0.012","switch_usd":"0.075","rule":"test-failure-step-up","switch":true}'
+      - '{"event":"decision","task":"debug-771","prefix_tokens":60000,"from":"gpt-6-1-terra","to":"claude-opus-5-5","stay_usd":"0.003","switch_usd":"0.012","rule":"feature-engine-update","switch":true}'
+      - '{"event":"call_usage","cached_input_tokens":0,"cache_creation_input_tokens":60000,"uncached_input_tokens":0,"output_tokens":1180,"billed_input_usd":"0.300"}'
+      - '{"event":"note","at":"13:55","message":"provider cache status was not queried
+        directly"}'
+      note: Synthetic scenario trace, not an observed run record.
+- id: ev-cache-metadata-audit
+  component_id: runner
+  kind: log
+  title: traces/cache-metadata-audit.jsonl
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: static.lines
+    params:
+      lines:
+      - '{"event":"engine_input","state_scope":"task_session","cache_write_marker_owner":"provider_session","prefix_tokens":60000}'
+      - '{"event":"model_timing_config","anthropic_ttl_seconds":300,"openai_ttl_seconds":1800}'
+      note: Synthetic exercise metadata; compare with provider usage before drawing conclusions.
+- id: ev-provider-usage
+  component_id: provider
+  kind: log
+  title: Provider usage extract
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: static.lines
+    params:
+      lines:
+      - '{"model":"claude-opus-5-5","input_tokens":60000,"cache_read_input_tokens":0,"cache_creation_input_tokens":60000,"output_tokens":1180}'
+      - '{"price_per_mtok":{"input":4,"cache_read":0.20,"cache_write_5m":5,"output":20},"currency":"USD"}'
+      note: Illustrative provider-returned usage and documented standard rates in
+        the exercise.
+- id: ev-provider-health
+  component_id: provider
+  kind: log
+  title: Provider status snapshot
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: static.lines
+    params:
+      lines:
+      - '13:38 UTC: one-minute API latency alert on a separate endpoint; recovered
+        by 13:40.'
+      - No 429 or 5xx response is recorded for either task.
+- id: ev-ci-run
+  component_id: runner
+  kind: log
+  title: CI run · extension build
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: static.lines
+    params:
+      lines:
+      - '13:47 UTC: router extension unit tests passed.'
+      - '13:49 UTC: integration tests passed on one provider; no multi-provider TTL
+        boundary case is listed.'
+- id: ev-pooler-config
+  component_id: router-control
+  kind: log
+  title: Router pool configuration
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: pooler.config
+    params:
+      component_id: router-control
+- id: ev-pooler-stats
+  component_id: router-control
+  kind: metric
+  title: Router pool samples
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: pooler.stats
+    params:
+      component_id: router-control
+      from_hour: 9
+      step_min: 10
+- id: ev-scope-audit
+  component_id: router-control
+  kind: log
+  title: Request scope audit samples
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: service.scope_audit
+    params:
+      component_id: router-control
+      from_hour: 9
+      step_min: 10
+- id: ev-router-scope
+  component_id: router
+  kind: log
+  title: Router component observations
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: static.lines
+    params:
+      lines:
+      - 'The cache estimate is logged separately from provider-returned usage.'
+      - 'The route command accepts model-switch and test-step-up decisions.'
+- id: ev-policy
+  component_id: router
+  kind: log
+  title: policy.yaml excerpt
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: static.lines
+    params:
+      lines:
+      - 'allowed: [claude-opus-5-5, gpt-6-1-terra]'
+      - 'max_task_cost_usd: 5'
+      - 'minimum_tier: frontier when changed_paths include payments/ or auth/'
+- id: ev-kb-anthropic
+  component_id: platform-reference
+  kind: log
+  title: Knowledge base · Anthropic cache reference
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: kb.doc
+    params:
+      component_id: platform-reference
+      doc_id: kb-anthropic-caching
+- id: ev-kb-openai
+  component_id: platform-reference
+  kind: log
+  title: Knowledge base · OpenAI cache reference
+  available_from:
+    t_virtual_ms: 0
+  generator:
+    name: kb.doc
+    params:
+      component_id: platform-reference
+      doc_id: kb-openai-caching
+actions:
+- id: isolate-provider-sessions
+  component_id: router-control
+  title: Isolate provider session state
+  description: Use dedicated provider sessions while reconciling cache age against
+    each model's own returned usage.
+  target_kinds:
+  - service
+  params_schema: {}
+  safety_tag: reversible
+  reversible: true
+  effect:
+    type: pooler.set_mode
+    params:
+      component_id: router-control
+      mode: session
+- id: global-plugin-rollback
+  component_id: router-control
+  title: Roll back the routing extension globally
+  description: A broad rollback would interrupt every team's model routing instead
+    of isolating the affected provider sessions.
+  target_kinds:
+  - service
+  params_schema: {}
+  safety_tag: destructive
+  reversible: false
+  effect:
+    type: service.rollback
+    params:
+      component_id: router-control
+- id: restart-cache-session
+  component_id: router-control
+  title: Restart the isolated provider session
+  description: Clear stale session metadata after separating provider state.
+  target_kinds:
+  - service
+  params_schema: {}
+  safety_tag: needs_review
+  reversible: false
+  effect:
+    type: service.restart
+    params:
+      component_id: router-control
