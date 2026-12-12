@@ -1,0 +1,21 @@
+Skipping image OS validation for hb__d57f697c3429cbf93904b920530cb4df: docker inspect returned 1
+Running command: set -euo pipefail; curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.2/install.sh | env -u NODE_VERSION bash && export NVM_DIR="$HOME/.nvm" && \. "$NVM_DIR/nvm.sh" || true && command -v nvm &>/dev/null || { echo 'Error: NVM failed to load' >&2; exit 1; } && nvm install 22 && nvm alias default 22 && npm -v && npm install -g --ignore-scripts @earendil-works/pi-coding-agent@latest && pi --version
+Command outputs captured
+Running command: mkdir -p /tmp/harbor-router/plugin /tmp/harbor-router/policy /logs/artifacts/traces $HOME/.pi/agent/extensions && ln -sfn /tmp/harbor-router/plugin $HOME/.pi/agent/extensions/router
+Command outputs captured
+Running command: printf 'export ROUTER_REPO_ROOT=%s\nexport ROUTER_TRACE_DIR=%s\n' /tmp/harbor-router /logs/artifacts/traces >> $HOME/.profile
+Command outputs captured
+Running command: pi_instruction_06b89c18e6504aae9b5edd62af74fd4a="$PI_INSTRUCTION_06B89C18E6504AAE9B5EDD62AF74FD4A"; unset PI_INSTRUCTION_06B89C18E6504AAE9B5EDD62AF74FD4A; . ~/.nvm/nvm.sh; mkdir -p /logs/agent/pi/sessions && { status=$(exec 3>&1; { printf "%s" "$pi_instruction_06b89c18e6504aae9b5edd62af74fd4a" | pi --print --mode json --session-dir /logs/agent/pi/sessions --model google/gemini-2.5-pro 3>&- 2>&1; echo "$?" >&3; } | node -e 'const fs = require("node:fs");
+const lines = require("node:readline").createInterface({
+    input: process.stdin, crlfDelay: Infinity,
+});
+lines.on("line", line => {
+    let type;
+    try { type = JSON.parse(line)?.type; } catch { /* plain-text diagnostic */ }
+    if (type !== "message_update" && type !== "tool_execution_update") {
+        fs.writeFileSync(1, line + "\n");
+    }
+});' 3>&- > /logs/agent/pi.txt) || status=$?; if [ "$status" != 0 ]; then tail -c 8192 /logs/agent/pi.txt >&2; exit "${status:-1}"; fi; }
+Command outputs captured
+Wrote Pi trajectory to jobs/2026-12-12__08-56-23/olofk__fusesoc-776_interface__BcxxzoZ/agent/trajectory.json
+Collecting main service artifacts
