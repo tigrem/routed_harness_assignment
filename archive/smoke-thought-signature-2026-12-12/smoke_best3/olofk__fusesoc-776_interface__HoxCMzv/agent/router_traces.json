@@ -1,0 +1,9 @@
+{
+  "traces_collected": 1,
+  "searched": [
+    "/logs/artifacts/traces",
+    "/tmp/harbor-router/traces",
+    "/tmp/router-traces"
+  ],
+  "local_dir": "/tmp/opencode/smoke_runs3/smoke_best3/olofk__fusesoc-776_interface__HoxCMzv/agent/traces"
+}

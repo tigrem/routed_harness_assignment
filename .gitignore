@@ -24,3 +24,6 @@ __pycache__/
 /assignment.txt
 /INTERIM_INTERVIEW_PREP.txt
 /skills/
+
+# Harbor job output kept outside the deliverable runs/ tree
+/jobs/

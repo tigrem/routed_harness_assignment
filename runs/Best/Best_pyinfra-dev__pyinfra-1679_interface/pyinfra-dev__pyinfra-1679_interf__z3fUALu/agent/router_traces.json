@@ -1,0 +1,9 @@
+{
+  "traces_collected": 1,
+  "searched": [
+    "/logs/artifacts/traces",
+    "/tmp/harbor-router/traces",
+    "/tmp/router-traces"
+  ],
+  "local_dir": "/root/ha/runs/Best/Best_pyinfra-dev__pyinfra-1679_interface/pyinfra-dev__pyinfra-1679_interf__z3fUALu/agent/traces"
+}

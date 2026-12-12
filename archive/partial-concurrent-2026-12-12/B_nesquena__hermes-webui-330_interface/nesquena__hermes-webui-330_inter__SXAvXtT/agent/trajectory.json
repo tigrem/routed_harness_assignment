@@ -1,0 +1,423 @@
+{
+  "schema_version": "ATIF-v1.7",
+  "session_id": "01a26ada-42cb-72b5-bc5c-fc837b99d0ee",
+  "agent": {
+    "name": "pi",
+    "version": "1.10.0",
+    "model_name": "google/gemini-3.1-flash-lite"
+  },
+  "steps": [
+    {
+      "step_id": 1,
+      "timestamp": "2026-12-12T15:23:38.676Z",
+      "source": "user",
+      "message": "Onboarding should not block already configured Hermes Web UI deployments, and API keys entered during onboarding should be usable immediately.\n\nHosting providers can preconfigure a Hermes Web UI instance before handing it to a user. In that case, the onboarding wizard should not force an extra settings write when chat is already ready. Separately, when a user enters an API key through onboarding, the running server should be able to use that key immediately instead of requiring a restart.\n\n## Interface",
+      "extra": {
+        "pi_event_id": "e303308a",
+        "pi_parent_id": "aef1fc65"
+      }
+    },
+    {
+      "step_id": 2,
+      "timestamp": "2026-12-12T15:23:40.777Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.1-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_14143350455013246928",
+          "function_name": "bash",
+          "arguments": {
+            "timeout": 10,
+            "command": "find . -maxdepth 2 -not -path '*/.*'"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_14143350455013246928",
+            "content": ".\n./static\n./static/sessions.js\n./static/login.js\n./static/style.css\n./static/ui.js\n./static/messages.js\n./static/icons.js\n./static/index.html\n./static/commands.js\n./static/panels.js\n./static/onboarding.js\n./static/boot.js\n./static/i18n.js\n./static/workspace.js\n./docker-compose.yml\n./CHANGELOG.md\n./docs\n./docs/images\n./api\n./api/onboarding.py\n./api/upload.py\n./api/__init__.py\n./api/auth.py\n./api/routes.py\n./api/state_sync.py\n./api/profiles.py\n./api/workspace.py\n./api/startup.py\n./api/streaming.py\n./api/updates.py\n./api/gateway_watcher.py\n./api/models.py\n./api/helpers.py\n./api/config.py\n./bootstrap.py\n./server.py\n./AGENTS.md\n./Dockerfile\n./tests\n./tests/test_sprint32.py\n./tests/conftest.py\n./tests/test_cancel_interrupt.py\n./tests/test_sprint10.py\n./tests/test_sprint30.py\n./tests/test_sprint33.py\n./tests/test_sprint34.py\n./tests/test_tls_support.py\n./tests/test_sprint29.py\n./tests/test_sprint26.py\n./tests/test_sprint20b.py\n./tests/test_sprint8.py\n./tests/__init__.py\n./tests/test_sprint5.py\n./tests/test_onboarding_mvp.py\n./tests/test_sprint37.py\n./tests/test_sprint35.py\n./tests/test_sprint9.py\n./tests/test_sprint27.py\n./tests/test_spanish_locale.py\n./tests/test_provider_mismatch.py\n./tests/test_auth_sessions.py\n./tests/test_sprint23.py\n./tests/test_sprint3.py\n./tests/test_update_checker.py\n./tests/test_sprint7.py\n./tests/test_regressions.py\n./tests/test_sprint36.py\n./tests/test_sprint11.py\n./tests/test_sprint38.py\n./tests/test_sprint15.py\n./tests/test_sprint13.py\n./tests/test_sprint20.py\n./tests/test_sprint16.py\n./tests/test_sprint17.py\n./tests/test_sprint4.py\n./tests/test_sprint14.py\n./tests/test_sprint2.py\n./tests/test_sprint6.py\n./tests/test_approval_unblock.py\n./tests/test_onboarding_static.py\n./tests/test_security_redaction.py\n./tests/test_mobile_layout.py\n./tests/test_model_resolver.py\n./tests/test_sprint31.py\n./tests/test_sprint19.py\n./tests/test_gateway_sync.py\n./tests/test_sprint12.py\n./tests/test_updates.py\n./tests/test_sprint28.py\n./tests/test_sprint1.py\n./HERMES.md\n./README.md\n./ROADMAP.md\n./ARCHITECTURE.md\n./start.sh\n./LICENSE\n./docker-compose.two-container.yml\n./SPRINTS.md\n./THEMES.md\n./TESTING.md\n./requirements.txt\n./docker_init.bash\n./BUGS.md",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 2030,
+        "completion_tokens": 109,
+        "cached_tokens": 0,
+        "cost_usd": 0.000671,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 76,
+          "pi_total_tokens": 2139
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "fc6b64e8",
+        "pi_parent_id": "e303308a",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "-2Yda-TJJJSLxN8P1I7OkQM",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 3,
+      "timestamp": "2026-12-12T15:23:41.980Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.1-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_13933265181027152903",
+          "function_name": "read",
+          "arguments": {
+            "offset": 1,
+            "path": "api/onboarding.py",
+            "limit": 100
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_13933265181027152903",
+            "content": "\"\"\"Hermes Web UI -- first-run onboarding helpers.\"\"\"\n\nfrom __future__ import annotations\n\nimport os\nfrom pathlib import Path\nfrom urllib.parse import urlparse\n\nfrom api.auth import is_auth_enabled\nfrom api.config import (\n    DEFAULT_MODEL,\n    DEFAULT_WORKSPACE,\n    _FALLBACK_MODELS,\n    _HERMES_FOUND,\n    _PROVIDER_DISPLAY,\n    _PROVIDER_MODELS,\n    _get_config_path,\n    get_available_models,\n    get_config,\n    load_settings,\n    reload_config,\n    save_settings,\n    verify_hermes_imports,\n)\nfrom api.workspace import get_last_workspace, load_workspaces\n\n\n_SUPPORTED_PROVIDER_SETUPS = {\n    \"openrouter\": {\n        \"label\": \"OpenRouter\",\n        \"env_var\": \"OPENROUTER_API_KEY\",\n        \"default_model\": \"anthropic/claude-sonnet-4.6\",\n        \"requires_base_url\": False,\n        \"models\": [\n            {\"id\": model[\"id\"], \"label\": model[\"label\"]} for model in _FALLBACK_MODELS\n        ],\n    },\n    \"anthropic\": {\n        \"label\": \"Anthropic\",\n        \"env_var\": \"ANTHROPIC_API_KEY\",\n        \"default_model\": \"claude-sonnet-4.6\",\n        \"requires_base_url\": False,\n        \"models\": list(_PROVIDER_MODELS.get(\"anthropic\", [])),\n    },\n    \"openai\": {\n        \"label\": \"OpenAI\",\n        \"env_var\": \"OPENAI_API_KEY\",\n        \"default_model\": \"gpt-4o\",\n        \"default_base_url\": \"https://api.openai.com/v1\",\n        \"requires_base_url\": False,\n        \"models\": list(_PROVIDER_MODELS.get(\"openai\", [])),\n    },\n    \"custom\": {\n        \"label\": \"Custom OpenAI-compatible\",\n        \"env_var\": \"OPENAI_API_KEY\",\n        \"default_model\": \"gpt-4o-mini\",\n        \"requires_base_url\": True,\n        \"models\": [],\n    },\n}\n\n_UNSUPPORTED_PROVIDER_NOTE = (\n    \"OAuth and advanced provider flows such as Nous Portal, OpenAI Codex, and GitHub \"\n    \"Copilot are still terminal-first. Use `hermes model` for those flows.\"\n)\n\n\ndef _get_active_hermes_home() -> Path:\n    try:\n        from api.profiles import get_active_hermes_home\n\n        return get_active_hermes_home()\n    except ImportError:\n        return Path.home() / \".hermes\"\n\n\ndef _load_env_file(env_path: Path) -> dict[str, str]:\n    values: dict[str, str] = {}\n    if not env_path.exists():\n        return values\n    try:\n        for raw in env_path.read_text(encoding=\"utf-8\").splitlines():\n            line = raw.strip()\n            if not line or line.startswith(\"#\") or \"=\" not in line:\n                continue\n            key, value = line.split(\"=\", 1)\n            values[key.strip()] = value.strip().strip('\"').strip(\"'\")\n    except Exception:\n        return {}\n    return values\n\n\ndef _write_env_file(env_path: Path, updates: dict[str, str]) -> None:\n    current = _load_env_file(env_path)\n    for key, value in updates.items():\n        if value is None:\n            current.pop(key, None)\n            os.environ.pop(key, None)\n            continue\n        clean = str(value).strip()\n\n[379 more lines in file. Use offset=101 to continue.]",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 3067,
+        "completion_tokens": 124,
+        "cached_tokens": 0,
+        "cost_usd": 0.0009527499999999999,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 95,
+          "pi_total_tokens": 3191
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "61bf3144",
+        "pi_parent_id": "e576d612",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "_WYda--4Cb2DkdUPsMKH-Q4",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 4,
+      "timestamp": "2026-12-12T15:23:43.916Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.1-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_13929010913902405154",
+          "function_name": "read",
+          "arguments": {
+            "limit": 100,
+            "offset": 1,
+            "path": "api/config.py"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_13929010913902405154",
+            "content": "\"\"\"\nHermes Web UI -- Shared configuration, constants, and global state.\nImported by all other api/* modules and by server.py.\n\nDiscovery order for all paths:\n  1. Explicit environment variable\n  2. Filesystem heuristics (sibling checkout, parent dir, common install locations)\n  3. Hardened defaults relative to $HOME\n  4. Fail loudly with a human-readable fix-it message if required modules are missing\n\"\"\"\n\nimport collections\nimport json\nimport os\nimport sys\nimport threading\nimport time\nimport traceback\nimport uuid\nfrom pathlib import Path\nfrom urllib.parse import parse_qs, urlparse\n\n# \u2500\u2500 Basic layout \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nHOME = Path.home()\n# REPO_ROOT is the directory that contains this file's parent (api/ -> repo root)\nREPO_ROOT = Path(__file__).parent.parent.resolve()\n\n# \u2500\u2500 Network config (env-overridable) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nHOST = os.getenv(\"HERMES_WEBUI_HOST\", \"127.0.0.1\")\nPORT = int(os.getenv(\"HERMES_WEBUI_PORT\", \"8787\"))\n\n# \u2500\u2500 TLS/HTTPS config (optional, env-overridable) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nTLS_CERT = os.getenv(\"HERMES_WEBUI_TLS_CERT\", \"\").strip() or None\nTLS_KEY = os.getenv(\"HERMES_WEBUI_TLS_KEY\", \"\").strip() or None\nTLS_ENABLED = TLS_CERT is not None and TLS_KEY is not None\n\n# \u2500\u2500 State directory (env-overridable, never inside repo) \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nSTATE_DIR = (\n    Path(os.getenv(\"HERMES_WEBUI_STATE_DIR\", str(HOME / \".hermes\" / \"webui\")))\n    .expanduser()\n    .resolve()\n)\n\nSESSION_DIR = STATE_DIR / \"sessions\"\nWORKSPACES_FILE = STATE_DIR / \"workspaces.json\"\nSESSION_INDEX_FILE = SESSION_DIR / \"_index.json\"\nSETTINGS_FILE = STATE_DIR / \"settings.json\"\nLAST_WORKSPACE_FILE = STATE_DIR / \"last_workspace.txt\"\nPROJECTS_FILE = STATE_DIR / \"projects.json\"\n\n\n# \u2500\u2500 Hermes agent directory discovery \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\ndef _discover_agent_dir() -> Path:\n    \"\"\"\n    Locate the hermes-agent checkout using a multi-strategy search.\n\n    Priority:\n      1. HERMES_WEBUI_AGENT_DIR env var  -- explicit override always wins\n      2. HERMES_HOME / hermes-agent      -- e.g. ~/.hermes/hermes-agent\n      3. Sibling of this repo            -- ../hermes-agent\n      4. Parent of this repo             -- ../../hermes-agent (nested layout)\n      5. Common install paths            -- ~/.hermes/hermes-agent (again as fallback)\n      6. HOME / hermes-agent             -- ~/hermes-agent (simple flat layout)\n    \"\"\"\n    candidates = []\n\n    # 1. Explicit env var\n    if os.getenv(\"HERMES_WEBUI_AGENT_DIR\"):\n        candidates.append(\n            Path(os.getenv(\"HERMES_WEBUI_AGENT_DIR\")).expanduser().resolve()\n        )\n\n    # 2. HERMES_HOME / hermes-agent\n    hermes_home = os.getenv(\"HERMES_HOME\", str(HOME / \".hermes\"))\n    candidates.append(Path(hermes_home).expanduser() / \"hermes-agent\")\n\n    # 3. Sibling: <repo-root>/../hermes-agent\n    candidates.append(REPO_ROOT.parent / \"hermes-agent\")\n\n    # 4. Parent is the agent repo itself (repo cloned inside hermes-agent/)\n    if (REPO_ROOT.parent / \"run_agent.py\").exists():\n        candidates.append(REPO_ROOT.parent)\n\n    # 5. ~/.hermes/hermes-agent (explicit common path)\n    candidates.append(HOME / \".hermes\" / \"hermes-agent\")\n\n    # 6. ~/hermes-agent\n    candidates.append(HOME / \"hermes-agent\")\n\n    for path in candidates:\n        if path.exists() and (path / \"run_agent.py\").exists():\n            return path.resolve()\n\n    return None\n\n\ndef _discover_python(agent_dir: Path) -> str:\n    \"\"\"\n    Locate a Python executable that has the Hermes agent dependencies installed.\n\n\n[1010 more lines in file. Use offset=101 to continue.]",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 4104,
+        "completion_tokens": 76,
+        "cached_tokens": 0,
+        "cost_usd": 0.00114,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 48,
+          "pi_total_tokens": 4180
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "a0e61f18",
+        "pi_parent_id": "5ca07a2a",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "_mYda7PTJfnQvdIP5sLfkAM",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 5,
+      "timestamp": "2026-12-12T15:23:48.709Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.1-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_4860980288388961091",
+          "function_name": "read",
+          "arguments": {
+            "offset": 101,
+            "path": "api/onboarding.py",
+            "limit": 100
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_4860980288388961091",
+            "content": "if not clean:\n            continue\n        # Reject embedded newlines/carriage returns to prevent .env injection\n        if \"\\n\" in clean or \"\\r\" in clean:\n            raise ValueError(\"API key must not contain newline characters.\")\n        current[key] = clean\n        os.environ[key] = clean\n\n    env_path.parent.mkdir(parents=True, exist_ok=True)\n    lines = [f\"{key}={current[key]}\" for key in sorted(current)]\n    env_path.write_text(\"\\n\".join(lines) + (\"\\n\" if lines else \"\"), encoding=\"utf-8\")\n\n\ndef _load_yaml_config(config_path: Path) -> dict:\n    try:\n        import yaml as _yaml\n    except ImportError:\n        return {}\n\n    if not config_path.exists():\n        return {}\n    try:\n        loaded = _yaml.safe_load(config_path.read_text(encoding=\"utf-8\"))\n        return loaded if isinstance(loaded, dict) else {}\n    except Exception:\n        return {}\n\n\ndef _save_yaml_config(config_path: Path, config: dict) -> None:\n    try:\n        import yaml as _yaml\n    except ImportError as exc:\n        raise RuntimeError(\"PyYAML is required to write Hermes config.yaml\") from exc\n\n    config_path.parent.mkdir(parents=True, exist_ok=True)\n    config_path.write_text(\n        _yaml.safe_dump(config, sort_keys=False, allow_unicode=True),\n        encoding=\"utf-8\",\n    )\n\n\ndef _normalize_model_for_provider(provider: str, model: str) -> str:\n    clean = (model or \"\").strip()\n    if not clean:\n        return \"\"\n    if provider in {\"anthropic\", \"openai\"} and clean.startswith(provider + \"/\"):\n        return clean.split(\"/\", 1)[1]\n    return clean\n\n\ndef _normalize_base_url(base_url: str) -> str:\n    return (base_url or \"\").strip().rstrip(\"/\")\n\n\ndef _extract_current_provider(cfg: dict) -> str:\n    model_cfg = cfg.get(\"model\", {})\n    if isinstance(model_cfg, dict):\n        provider = str(model_cfg.get(\"provider\") or \"\").strip().lower()\n        if provider:\n            return provider\n    return \"\"\n\n\ndef _extract_current_model(cfg: dict) -> str:\n    model_cfg = cfg.get(\"model\", {})\n    if isinstance(model_cfg, str):\n        return model_cfg.strip()\n    if isinstance(model_cfg, dict):\n        return str(model_cfg.get(\"default\") or \"\").strip()\n    return \"\"\n\n\ndef _extract_current_base_url(cfg: dict) -> str:\n    model_cfg = cfg.get(\"model\", {})\n    if isinstance(model_cfg, dict):\n        return _normalize_base_url(str(model_cfg.get(\"base_url\") or \"\"))\n    return \"\"\n\n\ndef _provider_api_key_present(\n    provider: str, cfg: dict, env_values: dict[str, str]\n) -> bool:\n    provider = (provider or \"\").strip().lower()\n    if not provider:\n        return False\n\n    env_var = _SUPPORTED_PROVIDER_SETUPS.get(provider, {}).get(\"env_var\")\n    if env_var and env_values.get(env_var):\n        return True\n\n    model_cfg = cfg.get(\"model\", {})\n    if isinstance(model_cfg, dict) and str(model_cfg.get(\"api_key\") or \"\").strip():\n        return True\n\n    providers_cfg = cfg.get(\"providers\", {})\n    if isinstance(providers_cfg, dict):\n        provider_cfg = providers_cfg.get(provider, {})\n        if (\n            isinstance(provider_cfg, dict)\n            and str(provider_cfg.get(\"api_key\") or \"\").strip()\n\n[279 more lines in file. Use offset=201 to continue.]",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 5250,
+        "completion_tokens": 93,
+        "cached_tokens": 0,
+        "cost_usd": 0.001452,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 62,
+          "pi_total_tokens": 5343
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "0a135d96",
+        "pi_parent_id": "f2e01c99",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "AGcda96qHK7OvdIPtJuaqQM",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 6,
+      "timestamp": "2026-12-12T15:23:50.102Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.1-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_16206707749440548550",
+          "function_name": "read",
+          "arguments": {
+            "path": "api/onboarding.py",
+            "offset": 201,
+            "limit": 100
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_16206707749440548550",
+            "content": "):\n            return True\n        if provider == \"custom\":\n            custom_cfg = providers_cfg.get(\"custom\", {})\n            if (\n                isinstance(custom_cfg, dict)\n                and str(custom_cfg.get(\"api_key\") or \"\").strip()\n            ):\n                return True\n    return False\n\n\n\ndef _provider_oauth_authenticated(provider: str, hermes_home: \"Path\") -> bool:\n    \"\"\"Return True if the provider has valid OAuth credentials.\n\n    Checks via hermes_cli.auth.get_auth_status() when available, then falls\n    back to reading auth.json directly for the known OAuth provider IDs\n    (openai-codex, copilot, copilot-acp, qwen-oauth, nous).\n\n    This covers users who authenticated via 'hermes auth' or 'hermes model'\n    but whose provider is not in _SUPPORTED_PROVIDER_SETUPS because it does\n    not use a plain API key.\n    \"\"\"\n    provider = (provider or \"\").strip().lower()\n    if not provider:\n        return False\n\n    # Fast path: ask hermes_cli directly \u2014 the authoritative source\n    try:\n        from hermes_cli.auth import get_auth_status as _gas\n\n        status = _gas(provider)\n        if isinstance(status, dict) and status.get(\"logged_in\"):\n            return True\n    except Exception:\n        pass\n\n    # Fallback: parse auth.json ourselves for known OAuth provider IDs.\n    # Covers deployments where hermes_cli is installed but the import above\n    # fails for an unexpected reason (version mismatch, import cycle, etc.).\n    _known_oauth_providers = {\"openai-codex\", \"copilot\", \"copilot-acp\", \"qwen-oauth\", \"nous\"}\n    if provider not in _known_oauth_providers:\n        return False\n\n    try:\n        import json as _j\n\n        auth_path = hermes_home / \"auth.json\"\n        if not auth_path.exists():\n            return False\n        store = _j.loads(auth_path.read_text(encoding=\"utf-8\"))\n        providers_store = store.get(\"providers\")\n        if not isinstance(providers_store, dict):\n            return False\n        state = providers_store.get(provider)\n        if not isinstance(state, dict):\n            return False\n        # Any non-empty token is enough to confirm the user has credentials.\n        # Token refresh happens at runtime inside the agent.\n        has_token = bool(\n            str(state.get(\"access_token\") or \"\").strip()\n            or str(state.get(\"api_key\") or \"\").strip()\n            or str(state.get(\"refresh_token\") or \"\").strip()\n        )\n        return has_token\n    except Exception:\n        return False\n\n\ndef _status_from_runtime(cfg: dict, imports_ok: bool) -> dict:\n    provider = _extract_current_provider(cfg)\n    model = _extract_current_model(cfg)\n    base_url = _extract_current_base_url(cfg)\n    env_values = _load_env_file(_get_active_hermes_home() / \".env\")\n\n    provider_configured = bool(provider and model)\n    provider_ready = False\n\n    if provider_configured:\n        if provider == \"custom\":\n            provider_ready = bool(\n                base_url and _provider_api_key_present(provider, cfg, env_values)\n            )\n        elif provider in _SUPPORTED_PROVIDER_SETUPS:\n            provider_ready = _provider_api_key_present(provider, cfg, env_values)\n        else:\n            # Unknown / OAuth provider (e.g. openai-codex, copilot, qwen-oauth).\n            # These do not use a plain API key; auth lives in auth.json or a\n            # credential pool managed by hermes_cli.\n            provider_ready = _provider_oauth_authenticated(\n                provider, _get_active_hermes_home()\n            )\n\n    chat_ready = bool(_HERMES_FOUND and imports_ok and provider_ready)\n\n    if not _HERMES_FOUND or not imports_ok:\n        state = \"agent_unavailable\"\n        note = (\n            \"Hermes is not fully importable from the Web UI yet. Finish bootstrap or fix the \"\n\n[179 more lines in file. Use offset=301 to continue.]",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 6296,
+        "completion_tokens": 106,
+        "cached_tokens": 4037,
+        "cost_usd": 0.0008246749999999999,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 75,
+          "pi_total_tokens": 6402
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "309a5029",
+        "pi_parent_id": "e3b7207c",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "BWcda_zwEsHbvdIPuLSQqA8",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 7,
+      "timestamp": "2026-12-12T15:23:51.575Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.1-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_15756459462330560785",
+          "function_name": "read",
+          "arguments": {
+            "limit": 100,
+            "offset": 1,
+            "path": "api/routes.py"
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_15756459462330560785",
+            "content": "\"\"\"\nHermes Web UI -- Route handlers for GET and POST endpoints.\nExtracted from server.py (Sprint 11) so server.py is a thin shell.\n\"\"\"\n\nimport html as _html\nimport json\nimport os\nimport queue\nimport sys\nimport threading\nimport time\nimport uuid\nfrom pathlib import Path\nfrom urllib.parse import parse_qs\n\nfrom api.config import (\n    STATE_DIR,\n    SESSION_DIR,\n    DEFAULT_WORKSPACE,\n    DEFAULT_MODEL,\n    SESSIONS,\n    SESSIONS_MAX,\n    LOCK,\n    STREAMS,\n    STREAMS_LOCK,\n    CANCEL_FLAGS,\n    SERVER_START_TIME,\n    CLI_TOOLSETS,\n    _INDEX_HTML_PATH,\n    get_available_models,\n    IMAGE_EXTS,\n    MD_EXTS,\n    MIME_MAP,\n    MAX_FILE_BYTES,\n    MAX_UPLOAD_BYTES,\n    CHAT_LOCK,\n    load_settings,\n    save_settings,\n)\nfrom api.helpers import (\n    require,\n    bad,\n    safe_resolve,\n    j,\n    t,\n    read_body,\n    _security_headers,\n    _sanitize_error,\n    redact_session_data,\n    _redact_text,\n)\n\n# \u2500\u2500 CSRF: validate Origin/Referer on POST \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\nimport re as _re\n\n\ndef _check_csrf(handler) -> bool:\n    \"\"\"Reject cross-origin POST requests. Returns True if OK.\"\"\"\n    origin = handler.headers.get(\"Origin\", \"\")\n    referer = handler.headers.get(\"Referer\", \"\")\n    host = handler.headers.get(\"Host\", \"\")\n    if not origin and not referer:\n        return True  # non-browser clients (curl, agent) have no Origin\n    target = origin or referer\n    # Extract host:port from origin/referer\n    m = _re.match(r\"^https?://([^/]+)\", target)\n    if not m:\n        return False\n    origin_host = m.group(1)\n    # Allow same-origin: check Host, X-Forwarded-Host (reverse proxy), and\n    # X-Real-Host against the origin. Reverse proxies (Caddy, nginx) set\n    # X-Forwarded-Host to the client's original Host header.\n    allowed_hosts = {\n        h.strip()\n        for h in [\n            host,\n            handler.headers.get(\"X-Forwarded-Host\", \"\"),\n            handler.headers.get(\"X-Real-Host\", \"\"),\n        ]\n        if h.strip()\n    }\n    if origin_host in allowed_hosts:\n        return True\n    return False\n\n\nfrom api.models import (\n    Session,\n    get_session,\n    new_session,\n    all_sessions,\n    title_from,\n    _write_session_index,\n    SESSION_INDEX_FILE,\n    load_projects,\n    save_projects,\n    import_cli_session,\n    get_cli_sessions,\n    get_cli_session_messages,\n\n[1897 more lines in file. Use offset=101 to continue.]",
+            "extra": {
+              "tool_name": "read",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 7437,
+        "completion_tokens": 80,
+        "cached_tokens": 4040,
+        "cost_usd": 0.00107025,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 52,
+          "pi_total_tokens": 7517
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "e273682d",
+        "pi_parent_id": "8891517a",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "Bmcda_nAK4q8kdUPy9i1oQo",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 8,
+      "timestamp": "2026-12-12T15:23:53.869Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.1-flash-lite",
+      "message": "",
+      "tool_calls": [
+        {
+          "tool_call_id": "call_16110685185590146600",
+          "function_name": "bash",
+          "arguments": {
+            "command": "grep -n \"onboarding\" api/routes.py",
+            "timeout": 10
+          }
+        }
+      ],
+      "observation": {
+        "results": [
+          {
+            "source_call_id": "call_16110685185590146600",
+            "content": "113:from api.onboarding import (\n114:    apply_onboarding_setup,\n115:    get_onboarding_status,\n116:    complete_onboarding,\n277:    if parsed.path == \"/api/onboarding/status\":\n278:        return j(handler, get_onboarding_status())\n829:    if parsed.path == \"/api/onboarding/setup\":\n835:            return j(handler, apply_onboarding_setup(body))\n841:    if parsed.path == \"/api/onboarding/complete\":\n842:        return j(handler, complete_onboarding())",
+            "extra": {
+              "tool_name": "bash",
+              "is_error": false
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "prompt_tokens": 8269,
+        "completion_tokens": 57,
+        "cached_tokens": 0,
+        "cost_usd": 0.00215275,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 27,
+          "pi_total_tokens": 8326
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "50b2cd50",
+        "pi_parent_id": "57d5d251",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": "CGcda4GaDN2DkdUP6aC68Qo",
+        "response_model": null,
+        "stop_reason": "toolUse",
+        "raw_stop_reason": "STOP"
+      }
+    },
+    {
+      "step_id": 9,
+      "timestamp": "2026-12-12T15:23:54.557Z",
+      "source": "agent",
+      "model_name": "google/gemini-3.1-flash-lite",
+      "message": "",
+      "metrics": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "cached_tokens": 0,
+        "extra": {
+          "cache_write_tokens": 0,
+          "reasoning_tokens": 0,
+          "pi_total_tokens": 0
+        }
+      },
+      "llm_call_count": 1,
+      "extra": {
+        "pi_event_id": "760a3262",
+        "pi_parent_id": "3e0469ff",
+        "provider": "google",
+        "api": "google-generative-ai",
+        "response_id": null,
+        "response_model": null,
+        "stop_reason": "error",
+        "raw_stop_reason": null
+      }
+    }
+  ],
+  "final_metrics": {
+    "total_prompt_tokens": 36453,
+    "total_completion_tokens": 645,
+    "total_cached_tokens": 8077,
+    "total_cost_usd": 0.008263425,
+    "total_steps": 9,
+    "extra": {
+      "cache_write_tokens": 0,
+      "reasoning_tokens": 435,
+      "pi_total_tokens": 37098
+    }
+  }
+}

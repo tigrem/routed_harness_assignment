@@ -1,0 +1,47 @@
+[
+  {
+    "task": "copier-org__copier-2646",
+    "job": "Best_copier-org__copier-2646",
+    "trial": "copier-org__copier-2646__Wa3SWLT",
+    "reward": 0.0,
+    "trace": "traces/best-Best_copier-org__copier-2646-copier-org__copier-2646.jsonl",
+    "source": "runs/Best/Best_copier-org__copier-2646/copier-org__copier-2646__Wa3SWLT/agent/traces/pi-1797090191802.jsonl",
+    "decisions": 18
+  },
+  {
+    "task": "nesquena__hermes-webui-330_interface",
+    "job": "Best_nesquena__hermes-webui-330_interface",
+    "trial": "nesquena__hermes-webui-330_inter__bvNSUGZ",
+    "reward": 0.0,
+    "trace": "traces/best-Best_nesquena__hermes-webui-330_interface-nesquena__hermes-webui-330_interface.jsonl",
+    "source": "runs/Best/Best_nesquena__hermes-webui-330_interface/nesquena__hermes-webui-330_inter__bvNSUGZ/agent/traces/pi-1797089857820.jsonl",
+    "decisions": 13
+  },
+  {
+    "task": "olofk__fusesoc-776_interface",
+    "job": "Best_olofk__fusesoc-776_interface",
+    "trial": "olofk__fusesoc-776_interface__z3TDt9H",
+    "reward": 1.0,
+    "trace": "traces/best-Best_olofk__fusesoc-776_interface-olofk__fusesoc-776_interface.jsonl",
+    "source": "runs/Best/Best_olofk__fusesoc-776_interface/olofk__fusesoc-776_interface__z3TDt9H/agent/traces/pi-1797090376273.jsonl",
+    "decisions": 16
+  },
+  {
+    "task": "pyinfra-dev__pyinfra-1679_interface",
+    "job": "Best_pyinfra-dev__pyinfra-1679_interface",
+    "trial": "pyinfra-dev__pyinfra-1679_interf__z3fUALu",
+    "reward": 0.0,
+    "trace": "traces/best-Best_pyinfra-dev__pyinfra-1679_interface-pyinfra-dev__pyinfra-1679_interface.jsonl",
+    "source": "runs/Best/Best_pyinfra-dev__pyinfra-1679_interface/pyinfra-dev__pyinfra-1679_interf__z3fUALu/agent/traces/pi-1797089967016.jsonl",
+    "decisions": 11
+  },
+  {
+    "task": "sigma67__ytmusicapi-909_interface",
+    "job": "Best_sigma67__ytmusicapi-909_interface",
+    "trial": "sigma67__ytmusicapi-909_interfac__hLaNMdi",
+    "reward": 0.0,
+    "trace": "traces/best-Best_sigma67__ytmusicapi-909_interface-sigma67__ytmusicapi-909_interface.jsonl",
+    "source": "runs/Best/Best_sigma67__ytmusicapi-909_interface/sigma67__ytmusicapi-909_interfac__hLaNMdi/agent/traces/pi-1797090473598.jsonl",
+    "decisions": 17
+  }
+]

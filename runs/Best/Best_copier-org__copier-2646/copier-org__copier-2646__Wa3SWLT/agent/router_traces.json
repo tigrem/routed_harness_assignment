@@ -1,0 +1,9 @@
+{
+  "traces_collected": 1,
+  "searched": [
+    "/logs/artifacts/traces",
+    "/tmp/harbor-router/traces",
+    "/tmp/router-traces"
+  ],
+  "local_dir": "/root/ha/runs/Best/Best_copier-org__copier-2646/copier-org__copier-2646__Wa3SWLT/agent/traces"
+}
