@@ -1,0 +1,26 @@
+{
+  "classification": "ok",
+  "status": null,
+  "retryAfterMs": null,
+  "quotaExhausted": false,
+  "assistantTurns": 17,
+  "usage": {
+    "input": 3511,
+    "output": 498,
+    "cacheRead": 41310,
+    "cacheWrite": 0,
+    "reasoning": 237,
+    "totalTokens": 45319,
+    "cost": {
+      "input": 0.00087775,
+      "output": 0.000747,
+      "cacheRead": 0.00103275,
+      "cacheWrite": 0,
+      "total": 0.0026575,
+      "totalFromProvider": false
+    }
+  },
+  "sawEdit": true,
+  "safeToRerun": false,
+  "piLogPath": "/logs/agent/pi.txt"
+}
