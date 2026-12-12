@@ -2,22 +2,23 @@
   "version": "1.0.0",
   "default_engine": "heuristic",
   "routing_enabled": true,
-  "pinned_model_a": "google/gemini-2.5-pro",
-  "pinned_model_b": "google/gemini-2.5-flash-lite",
-  "fast_model": "google/gemini-2.5-flash-lite",
-  "mid_model": "google/gemini-2.5-flash",
-  "subtask_model": "google/gemini-2.5-flash-lite",
+  "pinned_model_a": "google/gemini-3.8-flash",
+  "pinned_model_b": "google/gemini-3.1-flash-lite",
+  "fast_model": "google/gemini-3.1-flash-lite",
+  "mid_model": "google/gemini-3-flash-preview",
+  "subtask_model": "google/gemini-3.5-flash-lite",
   "sensitive_path_prefixes": ["payments/", "auth/"],
-  "sensitive_min_model": "google/gemini-2.5-pro",
+  "sensitive_min_model": "google/gemini-3.8-flash",
   "context_char_threshold": 24000,
   "cache_ttl_seconds": 300,
   "cache_read_multiplier": 0.1,
   "cache_write_multiplier": 1.25,
   "max_subtask_turns": 6,
   "model_prices_per_1k_input": {
-    "google/gemini-2.5-pro": 0.00125,
-    "google/gemini-2.5-flash": 0.0003,
-    "google/gemini-2.5-flash-lite": 0.0001
+    "google/gemini-3.8-flash": 0.00075,
+    "google/gemini-3-flash-preview": 0.0005,
+    "google/gemini-3.5-flash-lite": 0.0003,
+    "google/gemini-3.1-flash-lite": 0.00025
   },
   "stay_pinned_to_a_multiplier_estimate": 1.15
 }
