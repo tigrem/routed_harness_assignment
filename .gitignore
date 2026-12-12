@@ -24,6 +24,11 @@ __pycache__/
 /assignment.txt
 /INTERIM_INTERVIEW_PREP.txt
 /skills/
+/TRP2 Week 1 Final_ Codebase Submission and Rubric.pdf
+
+# Audit copies and the interim submission; kept on disk, not in the final repo
+/archive/
+/interim/
 
 # Harbor job output kept outside the deliverable runs/ tree
 /jobs/

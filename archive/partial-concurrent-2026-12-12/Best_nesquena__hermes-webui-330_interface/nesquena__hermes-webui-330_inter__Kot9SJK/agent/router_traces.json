@@ -1,9 +1,0 @@
-{
-  "traces_collected": 1,
-  "searched": [
-    "/logs/artifacts/traces",
-    "/tmp/harbor-router/traces",
-    "/tmp/router-traces"
-  ],
-  "local_dir": "/root/ha/runs/Best/Best_nesquena__hermes-webui-330_interface/nesquena__hermes-webui-330_inter__Kot9SJK/agent/traces"
-}

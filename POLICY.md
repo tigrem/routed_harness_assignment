@@ -77,4 +77,7 @@ invalid; it never lowers the recorded floor.
 
 - `/route` prints the latest engine, rule, active model and last decision.
 - `/route heuristic` or `/route gemini-router` swaps the engine with no policy edit.
+  The default engine is `heuristic` (`default_engine`).
 - `/route off` and `/route-off` return Pi to a single pinned model.
+- Delegated sub-tasks run on the cheapest tier (`subtask_model`) with at most
+  `max_subtask_turns` turns and a fresh context.
